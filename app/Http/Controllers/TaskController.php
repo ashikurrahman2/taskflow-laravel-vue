@@ -17,6 +17,7 @@ class TaskController extends Controller
         $direction = $request->input('direction') === 'desc' ? 'desc' : 'asc';
 
         $tasks = Task::query()
+            ->where('user_id', $request->user()->id) 
             ->status($request->input('status'))
             ->priority($request->input('priority'))
             ->when($request->input('search'), fn ($q, $search) => $q->where('title', 'like', "%{$search}%"))
@@ -44,39 +45,46 @@ class TaskController extends Controller
             'assigned_to' => ['nullable', 'string', 'max:255'],
         ]);
 
-        Task::create($data);
+        $request->user()->tasks()->create($data); 
 
         return back()->with('success', 'Task created.');
     }
 
     public function mine(Request $request)
-{
-    $task = Task::where('assigned_to', $request->user()->name)
-        ->orderBy('due_date')
-        ->first();
+    {
+        $task = Task::where('user_id', $request->user()->id)
+            ->where('assigned_to', $request->user()->name)
+            ->orderBy('due_date')
+            ->first();
 
-    if (! $task) {
-        $task = Task::orderBy('created_at')->first();
+        if (! $task) {
+            $task = Task::where('user_id', $request->user()->id)
+                ->orderBy('created_at')
+                ->first();
+        }
+
+        if (! $task) {
+            return redirect()->route('tasks.index')->with('error', 'No tasks yet.');
+        }
+
+        return redirect()->route('tasks.show', $task);
     }
 
-    if (! $task) {
-        return redirect()->route('tasks.index')->with('error', 'No tasks yet.');
+    public function show(Request $request, Task $task)
+    {
+        abort_unless($task->user_id === $request->user()->id, 403);
+
+        $task->load(['project', 'comments', 'attachments']);
+
+        return Inertia::render('TaskDetail', [
+            'task' => $task,
+        ]);
     }
-
-    return redirect()->route('tasks.show', $task);
-}
-
-public function show(Task $task)
-{
-    $task->load(['project', 'comments', 'attachments']);
-
-    return Inertia::render('TaskDetail', [
-        'task' => $task,
-    ]);
-}
 
     public function update(Request $request, Task $task)
     {
+        abort_unless($task->user_id === $request->user()->id, 403);
+
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -93,6 +101,8 @@ public function show(Task $task)
 
     public function updateStatus(Request $request, Task $task)
     {
+        abort_unless($task->user_id === $request->user()->id, 403);
+
         $data = $request->validate([
             'status' => ['required', 'in:' . implode(',', Task::STATUSES)],
         ]);
@@ -102,12 +112,12 @@ public function show(Task $task)
         return back()->with('success', 'Status updated.');
     }
 
-    public function destroy(Task $task)
+    public function destroy(Request $request, Task $task)
     {
+        abort_unless($task->user_id === $request->user()->id, 403);
+
         $task->delete();
 
         return back()->with('success', 'Task deleted.');
     }
-
-    
 }
