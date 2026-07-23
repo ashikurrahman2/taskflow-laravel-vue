@@ -436,169 +436,168 @@ function deleteTask(task) {
                 </div>
 
                 <!-- Table card -->
-             <!-- Table card -->
-<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
-    <!-- Search & Filter Header -->
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 border-b border-gray-100 dark:border-gray-800">
-        <input
-            v-model="search"
-            type="text"
-            placeholder="Search tasks..."
-            class="flex-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-        />
-        <div class="flex gap-2">
-            <select v-model="statusFilter" class="flex-1 sm:flex-none rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm text-gray-600 dark:text-gray-300">
-                <option value="">All statuses</option>
-                <option v-for="s in props.statuses" :key="s" :value="s">{{ s }}</option>
-            </select>
-            <select v-model="priorityFilter" class="flex-1 sm:flex-none rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm text-gray-600 dark:text-gray-300">
-                <option value="">All priorities</option>
-                <option v-for="p in props.priorities" :key="p" :value="p">{{ p }}</option>
-            </select>
-        </div>
-        <span class="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap self-start sm:self-auto">
-            {{ props.tasks.total }} tasks
-        </span>
-    </div>
-
-    <!-- Table Wrapper -->
-    <div class="overflow-hidden">
-        
-        <!-- 1. DESKTOP VIEW -->
-        <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="text-left text-xs text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-gray-800">
-                        <th class="px-4 py-3 font-medium w-8"><input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" /></th>
-                        <th class="px-2 py-3 font-medium">ID</th>
-                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('title')">TASK</th>
-                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('status')">STATUS</th>
-                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('priority')">PRIORITY</th>
-                        <th class="px-2 py-3 font-medium">ASSIGNEE</th>
-                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('due_date')">DUE DATE</th>
-                        <th class="px-4 py-3 font-medium text-right">ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr
-                        v-for="(t, index) in props.tasks.data"
-                        :key="t.id"
-                        @click="viewTask(t)"
-                        class="border-b border-gray-50 dark:border-gray-800/60 hover:bg-gray-50/60 dark:hover:bg-gray-800/40 cursor-pointer"
-                    >
-                        <td class="px-4 py-3"><input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" @click.stop /></td>
-                        <td class="px-2 py-3 text-gray-400 dark:text-gray-500 text-xs">
-                            {{ (props.tasks.current_page - 1) * props.tasks.per_page + index + 1 }}
-                        </td>
-                        <td class="px-2 py-3">
-                            <p class="font-medium text-gray-900 dark:text-gray-100">{{ t.title }}</p>
-                        </td>
-                        <td class="px-2 py-3 text-xs font-medium">
-                            <span @click.stop class="px-2 py-1 rounded-full whitespace-nowrap" :class="statusStyles[t.status]">
-                                {{ t.status }}
-                            </span>
-                        </td>
-                        <td class="px-2 py-3">
-                            <span class="text-xs font-medium whitespace-nowrap" :class="priorityStyles[t.priority]">
-                                ● {{ t.priority }}
-                            </span>
-                        </td>
-                        <td class="px-2 py-3">
-                            <div class="flex items-center gap-2" v-if="t.assigned_to">
-                                <div class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
-                                    {{ t.assigned_to.charAt(0) }}
-                                </div>
-                                <span class="text-gray-600 dark:text-gray-400 text-xs truncate max-w-[100px]">{{ t.assigned_to }}</span>
-                            </div>
-                        </td>
-                        <td class="px-2 py-3 text-gray-500 dark:text-gray-400 text-xs whitespace-nowrap">
-                            📅 {{ t.due_date ? t.due_date.split('T')[0] : '—' }}
-                        </td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap">
-                            <button class="text-indigo-500 hover:text-indigo-700 mr-2" @click.stop="editTask(t)">✎</button>
-                            <button class="text-red-500 hover:text-red-700" @click.stop="deleteTask(t)">🗑</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- 2. SINGLE MOBILE VIEW (md:hidden) -->
-        <div class="md:hidden divide-y divide-gray-100 dark:divide-gray-800">
-            <div 
-                v-for="(t, index) in props.tasks.data" 
-                :key="'mob-'+t.id" 
-                @click="viewTask(t)"
-                class="p-4 bg-white dark:bg-gray-900 active:bg-gray-50 dark:active:bg-gray-800/60"
-            >
-                <div class="flex justify-between items-start mb-2">
-                    <div class="flex items-center gap-2">
-                        <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" @click.stop />
-                        <span class="text-gray-400 text-[10px] uppercase tracking-wider">
-                            #{{ (props.tasks.current_page - 1) * props.tasks.per_page + index + 1 }}
-                        </span>
-                    </div>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" :class="statusStyles[t.status]">
-                        {{ t.status }}
-                    </span>
-                </div>
-
-                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">{{ t.title }}</h4>
-
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-4">
-                        <div class="flex items-center gap-1.5" v-if="t.assigned_to">
-                            <div class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[9px] font-bold text-indigo-600 dark:text-indigo-400">
-                                {{ t.assigned_to.charAt(0) }}
-                            </div>
-                            <span class="text-gray-500 dark:text-gray-400 text-[11px]">{{ t.assigned_to }}</span>
+                <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                    <!-- Search & Filter Header -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 border-b border-gray-100 dark:border-gray-800">
+                        <input
+                            v-model="search"
+                            type="text"
+                            placeholder="Search tasks..."
+                            class="flex-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        />
+                        <div class="flex gap-2">
+                            <select v-model="statusFilter" class="flex-1 sm:flex-none rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm text-gray-600 dark:text-gray-300">
+                                <option value="">All statuses</option>
+                                <option v-for="s in props.statuses" :key="s" :value="s">{{ s }}</option>
+                            </select>
+                            <select v-model="priorityFilter" class="flex-1 sm:flex-none rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm text-gray-600 dark:text-gray-300">
+                                <option value="">All priorities</option>
+                                <option v-for="p in props.priorities" :key="p" :value="p">{{ p }}</option>
+                            </select>
                         </div>
-                        <span class="text-[11px] font-medium" :class="priorityStyles[t.priority]">
-                            ● {{ t.priority }}
+                        <span class="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap self-start sm:self-auto">
+                            {{ props.tasks.total }} tasks
                         </span>
                     </div>
-                    <span class="text-gray-400 dark:text-gray-500 text-[11px]">
-                        📅 {{ t.due_date ? t.due_date.split('T')[0] : '—' }}
-                    </span>
+
+                    <!-- Table Wrapper -->
+                    <div class="overflow-hidden">
+                        
+                        <!-- 1. DESKTOP VIEW -->
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-xs text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-gray-800">
+                                        <th class="px-4 py-3 font-medium w-8"><input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" /></th>
+                                        <th class="px-2 py-3 font-medium">ID</th>
+                                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('title')">TASK</th>
+                                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('status')">STATUS</th>
+                                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('priority')">PRIORITY</th>
+                                        <th class="px-2 py-3 font-medium">ASSIGNEE</th>
+                                        <th class="px-2 py-3 font-medium cursor-pointer" @click="sortBy('due_date')">DUE DATE</th>
+                                        <th class="px-4 py-3 font-medium text-right">ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        v-for="(t, index) in props.tasks.data"
+                                        :key="t.id"
+                                        @click="viewTask(t)"
+                                        class="border-b border-gray-50 dark:border-gray-800/60 hover:bg-gray-50/60 dark:hover:bg-gray-800/40 cursor-pointer"
+                                    >
+                                        <td class="px-4 py-3"><input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" @click.stop /></td>
+                                        <td class="px-2 py-3 text-gray-400 dark:text-gray-500 text-xs">
+                                            {{ (props.tasks.current_page - 1) * props.tasks.per_page + index + 1 }}
+                                        </td>
+                                        <td class="px-2 py-3">
+                                            <p class="font-medium text-gray-900 dark:text-gray-100">{{ t.title }}</p>
+                                        </td>
+                                        <td class="px-2 py-3 text-xs font-medium">
+                                            <span @click.stop class="px-2 py-1 rounded-full whitespace-nowrap" :class="statusStyles[t.status]">
+                                                {{ t.status }}
+                                            </span>
+                                        </td>
+                                        <td class="px-2 py-3">
+                                            <span class="text-xs font-medium whitespace-nowrap" :class="priorityStyles[t.priority]">
+                                                ● {{ t.priority }}
+                                            </span>
+                                        </td>
+                                        <td class="px-2 py-3">
+                                            <div class="flex items-center gap-2" v-if="t.assigned_to">
+                                                <div class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                                                    {{ t.assigned_to.charAt(0) }}
+                                                </div>
+                                                <span class="text-gray-600 dark:text-gray-400 text-xs truncate max-w-[100px]">{{ t.assigned_to }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-2 py-3 text-gray-500 dark:text-gray-400 text-xs whitespace-nowrap">
+                                            📅 {{ t.due_date ? t.due_date.split('T')[0] : '—' }}
+                                        </td>
+                                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                                            <button class="text-indigo-500 hover:text-indigo-700 mr-2" @click.stop="editTask(t)">✎</button>
+                                            <button class="text-red-500 hover:text-red-700" @click.stop="deleteTask(t)">🗑</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 2. SINGLE MOBILE VIEW (md:hidden) -->
+                        <div class="md:hidden divide-y divide-gray-100 dark:divide-gray-800">
+                            <div 
+                                v-for="(t, index) in props.tasks.data" 
+                                :key="'mob-'+t.id" 
+                                @click="viewTask(t)"
+                                class="p-4 bg-white dark:bg-gray-900 active:bg-gray-50 dark:active:bg-gray-800/60"
+                            >
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600" @click.stop />
+                                        <span class="text-gray-400 text-[10px] uppercase tracking-wider">
+                                            #{{ (props.tasks.current_page - 1) * props.tasks.per_page + index + 1 }}
+                                        </span>
+                                    </div>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" :class="statusStyles[t.status]">
+                                        {{ t.status }}
+                                    </span>
+                                </div>
+
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">{{ t.title }}</h4>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex items-center gap-1.5" v-if="t.assigned_to">
+                                            <div class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[9px] font-bold text-indigo-600 dark:text-indigo-400">
+                                                {{ t.assigned_to.charAt(0) }}
+                                            </div>
+                                            <span class="text-gray-500 dark:text-gray-400 text-[11px]">{{ t.assigned_to }}</span>
+                                        </div>
+                                        <span class="text-[11px] font-medium" :class="priorityStyles[t.priority]">
+                                            ● {{ t.priority }}
+                                        </span>
+                                    </div>
+                                    <span class="text-gray-400 dark:text-gray-500 text-[11px]">
+                                        📅 {{ t.due_date ? t.due_date.split('T')[0] : '—' }}
+                                    </span>
+                                </div>
+
+                                <div class="flex justify-end gap-6 mt-4 pt-3 border-t border-gray-50 dark:border-gray-800/60">
+                                    <button class="text-indigo-500 text-sm flex items-center gap-1" @click.stop="editTask(t)">
+                                        ✎ <span class="text-xs">Edit</span>
+                                    </button>
+                                    <button class="text-red-500 text-sm flex items-center gap-1" @click.stop="deleteTask(t)">
+                                        🗑 <span class="text-xs">Delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div v-if="props.tasks.data.length === 0" class="text-center text-gray-400 dark:text-gray-500 text-sm py-10">
+                            No tasks found.
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400">
+                        <span>
+                            Showing {{ props.tasks.from ?? 0 }}–{{ props.tasks.to ?? 0 }} of {{ props.tasks.total }} tasks
+                        </span>
+                        <div class="flex flex-wrap gap-1">
+                            <button
+                                v-for="link in props.tasks.links"
+                                :key="link.label"
+                                v-html="link.label"
+                                @click="goToPage(link.url)"
+                                :disabled="!link.url"
+                                class="px-3 py-1 rounded-md border"
+                                :class="link.active
+                                    ? 'bg-indigo-600 text-white border-indigo-600'
+                                    : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40'"
+                            ></button>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="flex justify-end gap-6 mt-4 pt-3 border-t border-gray-50 dark:border-gray-800/60">
-                    <button class="text-indigo-500 text-sm flex items-center gap-1" @click.stop="editTask(t)">
-                        ✎ <span class="text-xs">Edit</span>
-                    </button>
-                    <button class="text-red-500 text-sm flex items-center gap-1" @click.stop="deleteTask(t)">
-                        🗑 <span class="text-xs">Delete</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Empty State -->
-        <div v-if="props.tasks.data.length === 0" class="text-center text-gray-400 dark:text-gray-500 text-sm py-10">
-            No tasks found.
-        </div>
-    </div>
-
-    <!-- Pagination -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400">
-        <span>
-            Showing {{ props.tasks.from ?? 0 }}–{{ props.tasks.to ?? 0 }} of {{ props.tasks.total }} tasks
-        </span>
-        <div class="flex flex-wrap gap-1">
-            <button
-                v-for="link in props.tasks.links"
-                :key="link.label"
-                v-html="link.label"
-                @click="goToPage(link.url)"
-                :disabled="!link.url"
-                class="px-3 py-1 rounded-md border"
-                :class="link.active
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40'"
-            ></button>
-        </div>
-    </div>
-</div>
             </main>
         </div>
 

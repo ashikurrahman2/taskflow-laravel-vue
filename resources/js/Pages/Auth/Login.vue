@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref, onMounted } from 'vue';
 
 defineProps({
     canResetPassword: Boolean,
@@ -17,15 +18,38 @@ const submit = () => {
         onFinish: () => form.reset('password'),
     });
 };
+
+// Theme handling (same approach as the welcome page: localStorage + system preference fallback)
+const isDark = ref(false);
+
+const applyTheme = (dark) => {
+    isDark.value = dark;
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+};
+
+const toggleTheme = () => {
+    applyTheme(!isDark.value);
+};
+
+onMounted(() => {
+    const stored = localStorage.getItem('theme');
+    if (stored) {
+        applyTheme(stored === 'dark');
+    } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark);
+    }
+});
 </script>
 
 <template>
     <Head title="Login" />
 
-    <div class="min-h-screen flex bg-gray-50">
+    <div class="min-h-screen flex bg-gray-50 dark:bg-gray-950 transition-colors">
 
         <!-- LEFT PANEL -->
-        <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700">
+        <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700 dark:from-indigo-900 dark:via-indigo-950 dark:to-purple-950">
             <div class="absolute -top-10 -right-10 w-64 h-64 rounded-full bg-white/10"></div>
             <div class="absolute -bottom-16 -left-10 w-72 h-72 rounded-full bg-white/10"></div>
 
@@ -72,40 +96,59 @@ const submit = () => {
         </div>
 
         <!-- RIGHT PANEL -->
-        <div class="w-full lg:w-1/2 flex items-center justify-center p-8">
-            <div class="w-full max-w-sm">
-                <h2 class="text-2xl font-bold text-gray-900 mb-1">Sign in to TaskFlow</h2>
-                <p class="text-sm text-gray-500 mb-8">Enter your credentials to access your workspace</p>
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 relative">
 
-                <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
+            <!-- Theme toggle -->
+            <button
+                type="button"
+                @click="toggleTheme"
+                class="absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                aria-label="Toggle dark mode"
+            >
+                <!-- Sun icon (shown in dark mode) -->
+                <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <!-- Moon icon (shown in light mode) -->
+                <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+
+            <div class="w-full max-w-sm">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Sign in to TaskFlow</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">Enter your credentials to access your workspace</p>
+
+                <div v-if="status" class="mb-4 text-sm font-medium text-green-600 dark:text-green-400">
                     {{ status }}
                 </div>
 
                 <form @submit.prevent="submit" class="space-y-4">
                     <!-- Email -->
                     <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email address</label>
                         <input
                             id="email"
                             v-model="form.email"
                             type="email"
                             placeholder="you@company.com"
-                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
                             required
                             autofocus
                             autocomplete="username"
                         />
-                        <p v-if="form.errors.email" class="text-xs text-red-600 mt-1">{{ form.errors.email }}</p>
+                        <p v-if="form.errors.email" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ form.errors.email }}</p>
                     </div>
 
                     <!-- Password -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
                             <Link
                                 v-if="canResetPassword"
                                 :href="route('password.request')"
-                                class="text-xs font-medium text-indigo-600 hover:underline"
+                                class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
                             >
                                 Forgot password?
                             </Link>
@@ -115,19 +158,19 @@ const submit = () => {
                             v-model="form.password"
                             type="password"
                             placeholder="••••••••"
-                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
                             required
                             autocomplete="current-password"
                         />
-                        <p v-if="form.errors.password" class="text-xs text-red-600 mt-1">{{ form.errors.password }}</p>
+                        <p v-if="form.errors.password" class="text-xs text-red-600 dark:text-red-400 mt-1">{{ form.errors.password }}</p>
                     </div>
 
                     <!-- Remember me -->
-                    <label class="flex items-center gap-2 text-sm text-gray-600">
+                    <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                         <input
                             v-model="form.remember"
                             type="checkbox"
-                            class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                            class="rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-indigo-600 focus:ring-indigo-500"
                         />
                         Remember me
                     </label>
@@ -136,7 +179,7 @@ const submit = () => {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full py-3 rounded-full bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition disabled:opacity-50"
+                        class="w-full py-3 rounded-full bg-indigo-600 dark:bg-indigo-500 text-white font-semibold text-sm hover:bg-indigo-700 dark:hover:bg-indigo-400 transition disabled:opacity-50"
                     >
                         Sign in
                     </button>
@@ -144,17 +187,17 @@ const submit = () => {
                     <!-- Divider -->
                     <div class="relative py-2">
                         <div class="absolute inset-0 flex items-center">
-                            <div class="w-full border-t border-gray-200"></div>
+                            <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
                         </div>
                         <div class="relative flex justify-center text-xs">
-                            <span class="bg-gray-50 px-2 text-gray-400">or continue with</span>
+                            <span class="bg-gray-50 dark:bg-gray-950 px-2 text-gray-400 dark:text-gray-500">or continue with</span>
                         </div>
                     </div>
 
                     <!-- Google button (UI only) -->
                     <button
                         type="button"
-                        class="w-full flex items-center justify-center gap-2 py-2.5 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+                        class="w-full flex items-center justify-center gap-2 py-2.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                     >
                         <svg class="w-4 h-4" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -165,9 +208,9 @@ const submit = () => {
                         Continue with Google
                     </button>
 
-                    <p class="text-sm text-gray-600 text-center">
+                    <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
                         Don't have an account?
-                        <Link :href="route('register')" class="text-indigo-600 font-medium hover:underline">Sign up free</Link>
+                        <Link :href="route('register')" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Sign up free</Link>
                     </p>
                 </form>
             </div>
