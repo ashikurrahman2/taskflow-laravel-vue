@@ -1,59 +1,39 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+***TaskFlow SaaS Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Taskflow web application built with Laravel, Inertia.js, and Vue 3, styled with Tailwind CSS. Includes email based OTP verification during registration, light/dark mode, and a full task CRUD system with search and filtering.
 
-## About Laravel
+***Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1.Backend: Laravel [version: 12.x]
+2.Frontend: Vue 3 + Inertia.js
+3.Styling: Tailwind CSS
+4.Database: MySQL 
+5.Auth: Laravel Breeze(customized) with email OTP verification
+6.Other: SweetAlert2(delete confirmations)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+***Features
+1.User registration with 6-digit email OTP verification (10-minute expiry, resend support)
+2.Login / logout system
+3.Light/dark mode toggle (persisted via localStorage)
 
-## Learning Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+***Task management:
+1.Create, edit, delete tasks (with confirmation modal)
+2.Desktop table view + mobile card view in Dashboard
+3.Dashboard page: Search and filter (Task title, status, priority, Due Date etc.)
+4.Task detail page: title, description, status (Todo / In Progress / In Review / Done /   Cancelled), priority (Low / Medium / High / Urgent), due date, assigned to
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+*** Design Decisions, Assumptions & Improvements
 
-## Laravel Sponsors
+1.Auth stack: Used Laravel's built-in auth scaffolding (Breeze) as a base and extended it with a custom email OTP verification step, so registration only completes after the user confirms a 6-digit code sent to their email rather than relying solely on the standard email verification link.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+2.OTP flow: OTP codes are 6 digits, expire after 10 minutes, and can be resent. The code is stored on the users table (otp_code, otp_expires_at) rather than a separate table, since only one active OTP per user is needed at a time.
 
-### Premium Partners
+3.Frontend architecture: Chose Inertia.js + Vuejs 3 over a separate SPA/API split to keep routing, validation, and session handling on the Laravel side while still getting a fully reactive frontend reduces duplication of validation logic between backend and frontend.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4.Styling: Tailwind CSS utility classes throughout, with a light/dark mode toggle persisted in localStorage so the preference survives page reloads without needing a backend round trip.
 
-## Contributing
+5.Task list UI: Implemented as a responsive table on desktop and a card layout on mobile, rather than a single responsive table, since dense tabular data doesn't degrade well on small screens.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6.Delete confirmations: Used SweetAlert2 modals for destructive actions (task delete) instead of native browser confirm() dialogs, for a more consistent and polished UX.

@@ -9,9 +9,7 @@ const props = defineProps({
 const page = usePage();
 const activeTab = ref('overview');
 
-// ------------------------------------------------------------------
-// EDIT MODAL LOGIC
-// ------------------------------------------------------------------
+// EDIT MODAL code
 const showEditModal = ref(false);
 
 const editForm = useForm({
@@ -40,9 +38,7 @@ function submitUpdate() {
     });
 }
 
-// ------------------------------------------------------------------
 // Dark mode
-// ------------------------------------------------------------------
 const isDark = ref(false);
 
 function applyTheme(dark) {
@@ -61,9 +57,7 @@ onMounted(() => {
     applyTheme(stored ? stored === 'dark' : prefersDark);
 });
 
-// ------------------------------------------------------------------
 // Sidebar / header state
-// ------------------------------------------------------------------
 const showHeaderMenu = ref(false);
 const showSidebarMenu = ref(false);
 const showMobileSidebar = ref(false);
@@ -79,9 +73,7 @@ const projects = [
     { name: 'Design', count: 3, color: 'bg-red-500' },
 ];
 
-// ------------------------------------------------------------------
 // Comments
-// ------------------------------------------------------------------
 const commentForm = useForm({ body: '' });
 
 function submitComment() {
@@ -97,9 +89,7 @@ function deleteComment(comment) {
     router.delete(route('comments.destroy', comment.id), { preserveScroll: true });
 }
 
-// ------------------------------------------------------------------
-// Attachments
-// ------------------------------------------------------------------
+// Attachments file code
 const attachmentForm = useForm({ file: null });
 const fileInput = ref(null);
 
@@ -127,9 +117,8 @@ function deleteAttachment(attachment) {
     router.delete(route('attachments.destroy', attachment.id), { preserveScroll: true });
 }
 
-// ------------------------------------------------------------------
+
 // Display helpers
-// ------------------------------------------------------------------
 const statusStyles = {
     'In Progress': 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400',
     'In Review': 'bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400',

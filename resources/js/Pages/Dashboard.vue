@@ -61,7 +61,7 @@ const projects = [
     { name: 'Design', count: 3, color: 'bg-red-500' },
 ];
 
-// Helper to safely compare status strings regardless of stray spaces/casing
+
 function normalizeStatus(s) {
     return (s ?? '').toString().trim().toLowerCase();
 }
@@ -199,7 +199,7 @@ function updateStatus(task, status) {
     );
 }
 
-// সংশোধিত deleteTask ফাংশন (SweetAlert2 সহ)
+// DeleteTask with SweetAlert2
 function deleteTask(task) {
     Swal.fire({
         title: 'Are you sure?',
@@ -327,86 +327,86 @@ function deleteTask(task) {
         <div class="flex-1 flex flex-col min-w-0 lg:ml-0">
 
        <!-- Header -->
-<header class="flex items-center justify-between px-4 sm:px-8 py-3 sm:py-5 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
-    <!-- Left Section: Menu button + Title -->
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <button @click="showMobileSidebar = true" class="lg:hidden text-gray-500 dark:text-gray-400 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-        </button>
-        <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">Dashboard</h1>
-            <!-- মোবাইলে সাবটাইটেল হাইড করা হয়েছে জায়গা বাঁচানোর জন্য, বড় স্ক্রিনে দেখা যাবে -->
-            <p class="hidden xs:block text-[10px] sm:text-sm text-gray-500 dark:text-gray-400 truncate">
-                Good morning, {{ currentUser?.name?.split(' ')[0] }}
-            </p>
-        </div>
-    </div>
-
-    <!-- Right Section: Icons + Actions -->
-    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-        <!-- Dark mode toggle -->
-        <button
-            @click="toggleTheme"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 shrink-0"
-        >
-            <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-            <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-        </button>
-
-        <!-- New Task Button -->
-        <button
-            @click="openCreateModal"
-            class="hidden sm:flex items-center gap-1 bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 whitespace-nowrap"
-        >
-            + New Task
-        </button>
-        <button
-            @click="openCreateModal"
-            class="sm:hidden flex items-center justify-center bg-indigo-600 text-white w-8 h-8 rounded-lg shrink-0 text-lg font-bold"
-        >
-            +
-        </button>
-
-        <!-- Header avatar + logout dropdown -->
-        <div class="relative shrink-0 ml-1">
-            <button
-                @click="showHeaderMenu = !showHeaderMenu"
-                class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] sm:text-xs font-semibold text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50"
-            >
-                {{ initials(currentUser?.name) }}
-            </button>
-
-            <!-- Dropdown Menu -->
-            <div
-                v-if="showHeaderMenu"
-                class="absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 z-50"
-            >
-                <div class="px-3 py-2 border-b border-gray-100 dark:border-gray-700">
-                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{{ currentUser?.name }}</p>
-                    <p class="text-xs text-gray-400 dark:text-gray-500 truncate">{{ currentUser?.email }}</p>
+            <header class="flex items-center justify-between px-4 sm:px-8 py-3 sm:py-5 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+                <!-- Left Section: Menu button + Title -->
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <button @click="showMobileSidebar = true" class="lg:hidden text-gray-500 dark:text-gray-400 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">Dashboard</h1>
+                        <!-- মোবাইলে সাবটাইটেল হাইড করা হয়েছে জায়গা বাঁচানোর জন্য, বড় স্ক্রিনে দেখা যাবে -->
+                        <p class="hidden xs:block text-[10px] sm:text-sm text-gray-500 dark:text-gray-400 truncate">
+                            Good morning, {{ currentUser?.name?.split(' ')[0] }}
+                        </p>
+                    </div>
                 </div>
-                <Link
-                    :href="route('profile.edit')"
-                    class="block px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
-                >
-                    Profile
-                </Link>
-                <button
-                    @click="logout"
-                    class="w-full text-left px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
-                >
-                    Log out
-                </button>
-            </div>
-        </div>
-    </div>
-</header>
+
+                <!-- Right Section: Icons + Actions -->
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <!-- Dark mode toggle -->
+                    <button
+                        @click="toggleTheme"
+                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 shrink-0"
+                    >
+                        <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- New Task Button -->
+                    <button
+                        @click="openCreateModal"
+                        class="hidden sm:flex items-center gap-1 bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 whitespace-nowrap"
+                    >
+                        + New Task
+                    </button>
+                    <button
+                        @click="openCreateModal"
+                        class="sm:hidden flex items-center justify-center bg-indigo-600 text-white w-8 h-8 rounded-lg shrink-0 text-lg font-bold"
+                    >
+                        +
+                    </button>
+
+                    <!-- Header avatar + logout dropdown -->
+                    <div class="relative shrink-0 ml-1">
+                        <button
+                            @click="showHeaderMenu = !showHeaderMenu"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] sm:text-xs font-semibold text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50"
+                        >
+                            {{ initials(currentUser?.name) }}
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div
+                            v-if="showHeaderMenu"
+                            class="absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 z-50"
+                        >
+                            <div class="px-3 py-2 border-b border-gray-100 dark:border-gray-700">
+                                <p class="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{{ currentUser?.name }}</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 truncate">{{ currentUser?.email }}</p>
+                            </div>
+                            <Link
+                                :href="route('profile.edit')"
+                                class="block px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                            >
+                                Profile
+                            </Link>
+                            <button
+                                @click="logout"
+                                class="w-full text-left px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                            >
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
             <main class="p-4 sm:p-8 space-y-6">
 

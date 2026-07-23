@@ -130,7 +130,7 @@ const resend = () => {
                 </p>
 
                 <div v-if="form.recentlySuccessful || form.wasSuccessful" class="mb-4 text-xs text-green-600 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-                    কোড আবার পাঠানো হয়েছে।
+                    Code has been sent again.
                 </div>
 
                 <form @submit.prevent="submit" class="space-y-6">

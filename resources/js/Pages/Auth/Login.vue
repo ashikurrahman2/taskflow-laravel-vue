@@ -19,7 +19,7 @@ const submit = () => {
     });
 };
 
-// Theme handling (same approach as the welcome page: localStorage + system preference fallback)
+// Theme handling 
 const isDark = ref(false);
 
 const applyTheme = (dark) => {
